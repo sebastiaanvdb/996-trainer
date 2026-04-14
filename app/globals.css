@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Blueprint colour palette ── */
+  --color-bg-base:       #070D1A;
+  --color-bg-surface:    #0C1526;
+  --color-bg-elevated:   #111F38;
+  --color-line:          #1B4F8A;
+  --color-line-faint:    #0F2A4D;
+  --color-accent:        #D5001C;
+  --color-accent-dim:    #8B0012;
+  --color-blue:          #6B9EBF;
+  --color-blue-bright:   #A8CCDF;
+  --color-text:          #E2EAF0;
+  --color-text-muted:    #7A96AA;
+  --color-text-faint:    #3D5A6E;
+  --color-success:       #22C55E;
+  --color-warning:       #F59E0B;
+
+  /* ── System accent colours ── */
+  --color-sys-engine:        #E8622A;
+  --color-sys-cooling:       #3BA7D9;
+  --color-sys-lubrication:   #D4A017;
+  --color-sys-brakes:        #D5001C;
+  --color-sys-suspension:    #7EC8A0;
+  --color-sys-transmission:  #A78BFA;
+  --color-sys-electrical:    #FACC15;
+  --color-sys-body:          #94A3B8;
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background-color: #070D1A;
+  color: #E2EAF0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #070D1A;
+  min-height: 100vh;
 }
+
+/* ── Blueprint grid background ── */
+.blueprint-grid {
+  background-color: #070D1A;
+  background-image:
+    linear-gradient(rgba(27, 79, 138, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 79, 138, 0.15) 1px, transparent 1px),
+    linear-gradient(rgba(27, 79, 138, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 79, 138, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+/* ── Blueprint panel ── */
+.blueprint-panel {
+  background-color: #0C1526;
+  border: 1px solid #1B4F8A;
+  border-radius: 2px;
+}
+
+.blueprint-panel-elevated {
+  background-color: #111F38;
+  border: 1px solid #1B4F8A;
+  border-radius: 2px;
+}
+
+/* ── Corner bracket decoration ── */
+.corner-brackets {
+  position: relative;
+}
+.corner-brackets::before,
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #1B4F8A;
+  border-style: solid;
+}
+.corner-brackets::before {
+  top: 0; left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-brackets::after {
+  bottom: 0; right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ── Mono label ── */
+.label-mono {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6B9EBF;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #070D1A; }
+::-webkit-scrollbar-thumb { background: #1B4F8A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6B9EBF; }
+
+/* ── SVG diagram styles ── */
+.diagram-region {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.diagram-region:hover .region-fill { opacity: 0.15; }
+.diagram-region .region-fill { opacity: 0; transition: opacity 0.2s; }
+.diagram-region.active .region-fill { opacity: 0.2; }

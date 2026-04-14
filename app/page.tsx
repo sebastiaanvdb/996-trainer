@@ -1,65 +1,126 @@
-import Image from "next/image";
+'use client'
 
-export default function Home() {
+import Link from 'next/link'
+import { SYSTEMS } from '@/content/systems'
+
+const quickLinks = [
+  { href: '/explore',  label: 'Anatomy Explorer', sub: 'Interactive 996 diagram',    mono: '01' },
+  { href: '/learn',    label: 'Curriculum',        sub: 'Structured lessons',         mono: '02' },
+  { href: '/specs',    label: 'Spec Reference',    sub: 'Torque · fluid · clearance', mono: '03' },
+  { href: '/diagnose', label: 'Diagnose',          sub: 'Symptom → fault tree',       mono: '04' },
+]
+
+export default function DashboardPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen px-6 py-10 max-w-6xl mx-auto">
+
+      {/* Header */}
+      <div className="mb-12">
+        <p className="label-mono mb-3">System ready — model 996 / C4S</p>
+        <h1
+          className="text-4xl font-light tracking-tight mb-3"
+          style={{ color: '#E2EAF0', fontFamily: 'Inter, sans-serif' }}
+        >
+          Workshop <span style={{ color: '#D5001C' }}>Dashboard</span>
+        </h1>
+        <p style={{ color: '#7A96AA', maxWidth: '480px', lineHeight: 1.7, fontSize: '0.9rem' }}>
+          Your training platform for the Porsche 996. Learn the systems, master the procedures,
+          understand the failure modes — before they find you.
+        </p>
+      </div>
+
+      {/* Quick Nav */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+        {quickLinks.map(({ href, label, sub, mono }) => (
+          <Link
+            key={href}
+            href={href}
+            className="blueprint-panel corner-brackets p-5 flex flex-col gap-3 group transition-all duration-200 hover:border-[#6B9EBF]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <span className="label-mono">{mono} / {label.toUpperCase().slice(0,4)}</span>
+            <div>
+              <div
+                className="text-sm font-medium mb-1 group-hover:text-white transition-colors"
+                style={{ color: '#E2EAF0' }}
+              >
+                {label}
+              </div>
+              <div className="text-xs" style={{ color: '#3D5A6E' }}>{sub}</div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* Systems grid */}
+      <div className="mb-6">
+        <p className="label-mono mb-5">Vehicle systems — 996 / M96</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {SYSTEMS.map((sys) => (
+            <Link
+              key={sys.id}
+              href={`/explore?system=${sys.id}`}
+              className="blueprint-panel p-4 flex flex-col gap-3 group transition-all duration-200 hover:border-[#6B9EBF]"
+            >
+              {/* Top row */}
+              <div className="flex items-center justify-between">
+                <span
+                  className="text-[10px] tracking-[0.15em] font-bold"
+                  style={{ fontFamily: 'Space Mono, monospace', color: sys.color }}
+                >
+                  {sys.shortLabel}
+                </span>
+                <SystemDot color={sys.color} />
+              </div>
+
+              {/* Label */}
+              <div>
+                <div className="text-sm font-medium mb-1" style={{ color: '#E2EAF0' }}>
+                  {sys.label}
+                </div>
+                <div className="text-[11px] leading-relaxed" style={{ color: '#3D5A6E' }}>
+                  {sys.description.slice(0, 72)}…
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div
+                className="flex items-center gap-2 mt-auto pt-2"
+                style={{ borderTop: '1px solid #0F2A4D' }}
+              >
+                <span className="label-mono">{sys.moduleCount} modules</span>
+                <span style={{ color: '#1B4F8A', fontSize: '10px', marginLeft: 'auto' }}>→ Explore</span>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
+      </div>
+
+      <BlueprintAnnotation />
     </div>
-  );
+  )
+}
+
+function SystemDot({ color }: { color: string }) {
+  return (
+    <svg width="8" height="8" viewBox="0 0 8 8">
+      <circle cx="4" cy="4" r="3" fill="none" stroke={color} strokeWidth="1" />
+      <circle cx="4" cy="4" r="1.5" fill={color} opacity="0.6" />
+    </svg>
+  )
+}
+
+function BlueprintAnnotation() {
+  return (
+    <div className="mt-16 flex items-start gap-4 select-none" style={{ opacity: 0.3 }}>
+      <svg width="120" height="40" viewBox="0 0 120 40" fill="none">
+        <line x1="0" y1="20" x2="110" y2="20" stroke="#1B4F8A" strokeWidth="0.5" strokeDasharray="4 3" />
+        <circle cx="114" cy="20" r="3" stroke="#1B4F8A" strokeWidth="0.5" fill="none" />
+        <line x1="0" y1="15" x2="0" y2="25" stroke="#1B4F8A" strokeWidth="0.5" />
+      </svg>
+      <div>
+        <p className="label-mono text-[10px]">Porsche 996 · 3.6L M96/01 · Flat-Six</p>
+        <p className="label-mono text-[10px]" style={{ color: '#3D5A6E' }}>996 Trainer v0.1.0 · Solo Build</p>
+      </div>
+    </div>
+  )
 }

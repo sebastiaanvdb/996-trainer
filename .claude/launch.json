@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "996 Trainer Dev",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": ["/Users/sebastiaan/git/996-trainer/start-dev.sh"],
+      "port": 3004,
+    "autoPort": false
+    }
+  ]
+}
