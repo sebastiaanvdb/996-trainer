@@ -25,7 +25,7 @@ export function ModuleViewer({
         className="sticky top-14 z-10 border-b px-6 py-2 flex items-center gap-4"
         style={{ backgroundColor: '#070D1A', borderColor: '#0F2A4D' }}
       >
-        <a href="/996-trainer/learn" className="label-mono hover:text-white transition-colors" style={{ color: '#3D5A6E' }}>
+        <a href="/learn" className="label-mono hover:text-white transition-colors" style={{ color: '#3D5A6E' }}>
           ← Curriculum
         </a>
         <span style={{ color: '#0F2A4D' }}>|</span>
@@ -131,7 +131,7 @@ export function ModuleViewer({
           </span>
           {isLast ? (
             <a
-              href="/996-trainer/learn"
+              href="/learn"
               className="text-xs px-4 py-2 font-medium tracking-widest uppercase transition-opacity hover:opacity-80"
               style={{
                 fontFamily: 'Space Mono, monospace',
