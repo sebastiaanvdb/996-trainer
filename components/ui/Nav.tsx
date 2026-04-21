@@ -17,17 +17,17 @@ export default function Nav() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 h-14 flex items-center px-6 gap-8"
+      className="fixed top-0 left-0 right-0 z-50 h-14 flex items-center px-3 md:px-6 gap-2 md:gap-8"
       style={{
-        backgroundColor: 'rgba(7,13,26,0.92)',
+        backgroundColor: 'rgba(7,13,26,0.96)',
         borderBottom: '1px solid #1B4F8A',
         backdropFilter: 'blur(12px)',
       }}
     >
       {/* Wordmark */}
-      <Link href="/" className="flex items-center gap-3 mr-4 shrink-0">
+      <Link href="/" className="flex items-center gap-2 md:gap-3 md:mr-4 shrink-0">
         <PorscheShieldIcon />
-        <div className="flex flex-col leading-none">
+        <div className="hidden md:flex flex-col leading-none">
           <span
             className="text-xs font-bold tracking-[0.2em] uppercase"
             style={{ fontFamily: 'Space Mono, monospace', color: '#E2EAF0' }}
@@ -41,20 +41,27 @@ export default function Nav() {
             Trainer
           </span>
         </div>
+        {/* Mobile wordmark — inline, no line break */}
+        <span
+          className="md:hidden text-xs font-bold tracking-[0.18em] uppercase"
+          style={{ fontFamily: 'Space Mono, monospace', color: '#E2EAF0' }}
+        >
+          996
+        </span>
       </Link>
 
       {/* Divider */}
-      <div className="w-px h-6 shrink-0" style={{ backgroundColor: '#1B4F8A' }} />
+      <div className="w-px h-6 shrink-0 hidden md:block" style={{ backgroundColor: '#1B4F8A' }} />
 
-      {/* Links */}
-      <div className="flex items-center gap-1">
+      {/* Links — scrollable on mobile */}
+      <div className="flex items-center gap-0.5 md:gap-1 overflow-x-auto no-scrollbar flex-1 md:flex-none">
         {links.map(({ href, label, mono }) => {
           const active = pathname === href || (href !== '/' && pathname.startsWith(href))
           return (
             <Link
               key={href}
               href={href}
-              className="relative px-3 py-1.5 flex flex-col items-center gap-0.5 rounded-sm transition-all duration-150"
+              className="relative px-2 md:px-3 py-1.5 flex flex-col items-center gap-0.5 rounded-sm transition-all duration-150 shrink-0"
               style={{
                 backgroundColor: active ? 'rgba(27,79,138,0.25)' : 'transparent',
                 border: active ? '1px solid rgba(27,79,138,0.6)' : '1px solid transparent',
@@ -69,8 +76,9 @@ export default function Nav() {
               >
                 {mono}
               </span>
+              {/* Full label only on md+ */}
               <span
-                className="text-[11px] font-medium"
+                className="hidden md:block text-[11px] font-medium"
                 style={{ color: active ? '#E2EAF0' : '#7A96AA' }}
               >
                 {label}
@@ -80,8 +88,8 @@ export default function Nav() {
         })}
       </div>
 
-      {/* Right: model badge */}
-      <div className="ml-auto flex items-center gap-2">
+      {/* Right: model badge — hidden on small mobile */}
+      <div className="ml-auto items-center gap-2 hidden sm:flex shrink-0">
         <span
           className="text-[10px] tracking-[0.12em] uppercase px-2 py-1 rounded-sm"
           style={{
@@ -113,11 +121,8 @@ function PorscheShieldIcon() {
         strokeWidth="0.5"
         fill="rgba(27,79,138,0.15)"
       />
-      {/* Horizontal bar */}
       <line x1="1" y1="13" x2="21" y2="13" stroke="#1B4F8A" strokeWidth="0.75" />
-      {/* Vertical bar */}
       <line x1="11" y1="1" x2="11" y2="25" stroke="#1B4F8A" strokeWidth="0.75" />
-      {/* Top-left horse silhouette suggestion */}
       <rect x="3" y="3" width="7" height="9" fill="rgba(213,0,28,0.5)" />
       <rect x="12" y="15" width="7" height="9" fill="rgba(213,0,28,0.5)" />
     </svg>

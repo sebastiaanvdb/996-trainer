@@ -109,6 +109,10 @@ body {
 ::-webkit-scrollbar-thumb { background: #1B4F8A; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #6B9EBF; }
 
+/* ── Hide scrollbar (mobile nav strip) ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
 /* ── SVG diagram styles ── */
 .diagram-region {
   cursor: pointer;

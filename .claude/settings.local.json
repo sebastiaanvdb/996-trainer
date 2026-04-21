@@ -37,7 +37,13 @@
       "Bash(/opt/homebrew/opt/node/bin/npm run:*)",
       "Bash(PATH=\"/opt/homebrew/opt/node/bin:$PATH\" npm run build)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(gh repo:*)",
+      "Bash(/opt/homebrew/bin/gh --version)",
+      "Bash(/opt/homebrew/bin/gh repo:*)",
+      "Bash(/opt/homebrew/bin/gh auth:*)",
+      "Bash(git push:*)",
+      "Bash(PATH=\"/opt/homebrew/opt/node/bin:$PATH\" npx netlify --version)"
     ]
   }
 }
