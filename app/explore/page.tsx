@@ -276,7 +276,12 @@ function SystemListPanel({
                 style={{ transition: 'r 0.15s' }} />
             </svg>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 md:gap-2">
+              {/* Mobile: just the label */}
+              <span className="block md:hidden text-xs font-medium truncate" style={{ color: '#E2EAF0' }}>
+                {sys.label}
+              </span>
+              {/* Desktop: mono badge + label */}
+              <div className="hidden md:flex items-center gap-2">
                 <span
                   className="text-[10px] font-bold tracking-widest shrink-0"
                   style={{ fontFamily: 'Space Mono, monospace', color: sys.color }}
@@ -293,11 +298,8 @@ function SystemListPanel({
             </div>
             {/* Module indicator */}
             <span
-              className="ml-auto text-[9px] shrink-0 px-1 py-0.5 rounded-sm"
-              style={hasModule
-                ? { color: sys.color, border: `1px solid ${sys.color}50`, backgroundColor: `${sys.color}10` }
-                : { color: '#1B4F8A' }
-              }
+              className="ml-auto shrink-0 text-xs"
+              style={{ color: hasModule ? sys.color : '#1B4F8A' }}
             >
               {hasModule ? '→' : '—'}
             </span>
